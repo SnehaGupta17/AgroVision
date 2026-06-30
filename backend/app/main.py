@@ -14,6 +14,8 @@ from app.api.recommendation_routes import router as recommendation_router
 from app.api.recommendation_history_routes import router as recommendation_history_router
 from app.api.profile_routes import router as profile_router
 from app.api.soil_routes import router as soil_router
+from app.api.notification_routes import router as notification_router
+from app.api.settings_routes import router as settings_router
 
 # Import all models
 from app.models.user import User
@@ -23,6 +25,8 @@ from app.models.analysis import Analysis
 from app.models.recommendation import Recommendation
 from app.models.recommendation_history import RecommendationHistory
 from app.models.farmer_profile import FarmerProfile
+from app.models.notification import Notification
+from app.models.user_settings import UserSettings
 
 Base.metadata.create_all(bind=engine)
 
@@ -46,7 +50,49 @@ def ensure_user_auth_columns():
                 connection.execute(text(statement))
 
 
+def ensure_user_settings_columns():
+    inspector = inspect(engine)
+    if "user_settings" not in inspector.get_table_names():
+        return
+
+    columns = {column["name"] for column in inspector.get_columns("user_settings")}
+    statements = []
+
+    column_definitions = {
+        "theme": "VARCHAR DEFAULT 'system'",
+        "language": "VARCHAR DEFAULT 'english'",
+        "temperature_unit": "VARCHAR DEFAULT 'celsius'",
+        "area_unit": "VARCHAR DEFAULT 'acres'",
+        "two_factor_enabled": "BOOLEAN DEFAULT false",
+        "active_login_sessions": "TEXT DEFAULT '[]'",
+        "weather_alerts": "BOOLEAN DEFAULT true",
+        "market_alerts": "BOOLEAN DEFAULT true",
+        "government_scheme_alerts": "BOOLEAN DEFAULT true",
+        "crop_recommendation_alerts": "BOOLEAN DEFAULT true",
+        "email_notifications": "BOOLEAN DEFAULT true",
+        "sms_notifications": "BOOLEAN DEFAULT false",
+        "push_notifications": "BOOLEAN DEFAULT true",
+        "cache_actions": "TEXT DEFAULT '{}'",
+        "data_sharing_enabled": "BOOLEAN DEFAULT false",
+        "profile_visibility": "VARCHAR DEFAULT 'private'",
+        "delete_account_requested": "BOOLEAN DEFAULT false",
+        "delete_account_requested_at": "TIMESTAMP",
+        "created_at": "TIMESTAMP",
+        "updated_at": "TIMESTAMP"
+    }
+
+    for column_name, column_type in column_definitions.items():
+        if column_name not in columns:
+            statements.append(f"ALTER TABLE user_settings ADD COLUMN {column_name} {column_type}")
+
+    if statements:
+        with engine.begin() as connection:
+            for statement in statements:
+                connection.execute(text(statement))
+
+
 ensure_user_auth_columns()
+ensure_user_settings_columns()
 
 app = FastAPI(
     title="AgroVision API",
@@ -76,6 +122,8 @@ app.include_router(recommendation_router)
 app.include_router(recommendation_history_router)
 app.include_router(profile_router)
 app.include_router(soil_router)
+app.include_router(notification_router)
+app.include_router(settings_router)
 
 
 @app.get("/")

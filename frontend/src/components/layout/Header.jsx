@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
-import { Menu, Bell } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import LanguageDropdown from '../common/LanguageDropdown';
+import NotificationCenter from '../notifications/NotificationCenter';
 import { getAuthUser } from '../../services/authService';
 
 const getTimeGreeting = () => {
@@ -50,11 +51,7 @@ export default function Header({ setIsMobileOpen }) {
       </div>
 
       <div className="flex items-center justify-end gap-2 md:gap-3">
-        {/* Notifications */}
-        <button className="relative p-2 text-gray-500 hover:bg-green-50 hover:text-green-600 rounded-full transition-colors">
-          <Bell size={20} />
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 border border-white rounded-full"></span>
-        </button>
+        <NotificationCenter />
 
         <LanguageDropdown />
       </div>

@@ -12,6 +12,8 @@ import MainLayout from "./components/layout/MainLayout";
 import Schemes from "./pages/Schemes";
 import Analytics from "./pages/Analytics";
 import Profile from "./pages/Profile";
+import Settings from "./pages/Settings";
+import Support from "./pages/Support";
 
 
 function App() {
@@ -35,8 +37,8 @@ function App() {
           <Route path="/history" element={<History />} />
           <Route path="/history/:id" element={<History />} />
           <Route path="/profile" element={<Profile />} />
-          <Route path="/support" element={<div>Help & Support Content</div>} />
-          <Route path="/settings" element={<div>Settings Content</div>} />
+          <Route path="/support" element={<Support />} />
+          <Route path="/settings" element={<Settings />} />
         </Route>
       </Routes>
     </>
