@@ -1,0 +1,176 @@
+import React, { useState } from 'react';
+import { Leaf, Mail, Lock, Eye, EyeOff, ArrowRight, Phone } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+
+const Login = () => {
+  const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    navigate('/dashboard');
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col md:flex-row bg-[#F4F7F9] font-sans">
+      {/* Left Side - Illustration */}
+      <div className="flex md:w-1/2 bg-gradient-to-br from-[#2E7D32]/10 to-[#2E7D32]/5 justify-center items-center p-8 md:p-12 relative overflow-hidden min-h-[300px] md:min-h-screen">
+        {/* Background decorative circles */}
+        <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-[#2E7D32]/10 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-[#2E7D32]/10 rounded-full blur-3xl"></div>
+        
+        {/* SVG Illustration Placeholder */}
+        <div className="relative z-10 w-full max-w-lg">
+          <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto drop-shadow-2xl">
+            {/* Sun */}
+            <circle cx="320" cy="80" r="40" fill="#FCD34D" opacity="0.8" />
+            {/* Hills / Fields */}
+            <path d="M-40 250 Q 100 150 250 250 T 450 200 L 450 350 L -40 350 Z" fill="#4CAF50" opacity="0.6"/>
+            <path d="M-40 300 Q 150 200 300 280 T 450 250 L 450 350 L -40 350 Z" fill="#2E7D32" opacity="0.8"/>
+            {/* Abstract crop lines */}
+            <path d="M 50 300 Q 100 260 150 290" stroke="#1B5E20" strokeWidth="4" strokeLinecap="round" opacity="0.4"/>
+            <path d="M 120 320 Q 170 280 220 310" stroke="#1B5E20" strokeWidth="4" strokeLinecap="round" opacity="0.4"/>
+            <path d="M 200 290 Q 250 250 300 280" stroke="#1B5E20" strokeWidth="4" strokeLinecap="round" opacity="0.4"/>
+            <path d="M 280 330 Q 330 290 380 320" stroke="#1B5E20" strokeWidth="4" strokeLinecap="round" opacity="0.4"/>
+            {/* Windmill/Plant elements */}
+            <path d="M220 200 L220 280" stroke="#2E7D32" strokeWidth="6" strokeLinecap="round"/>
+            <path d="M220 240 Q190 220 220 180 Q250 220 220 240" fill="#4CAF50"/>
+            <path d="M220 260 Q180 250 220 200 Q260 250 220 260" fill="#81C784"/>
+          </svg>
+          
+          <div className="mt-8 text-center text-gray-800">
+            <h2 className="text-3xl font-bold mb-4">Empowering Modern Farming</h2>
+            <p className="text-lg text-gray-600">Leverage AI and data analytics to maximize your crop yield and minimize risks.</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Right Side - Login Form */}
+      <div className="w-full md:w-1/2 flex items-center justify-center p-6 sm:p-12 relative">
+        <div className="w-full max-w-md bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-8 sm:p-10 border border-gray-100 transition-all duration-300 hover:shadow-[0_8px_40px_rgb(0,0,0,0.08)]">
+          
+          {/* Logo Section */}
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-10 h-10 rounded-xl bg-[#2E7D32] flex items-center justify-center shadow-lg shadow-[#2E7D32]/30">
+              <Leaf className="text-white w-6 h-6" />
+            </div>
+            <span className="text-2xl font-bold text-gray-900 tracking-tight">AgroVision</span>
+          </div>
+
+          {/* Heading */}
+          <div className="mb-8">
+            <h1 className="text-2xl font-bold text-gray-900 mb-2">Welcome Back</h1>
+            <p className="text-gray-500 text-sm">AI Powered Smart Agriculture Platform</p>
+          </div>
+
+          {/* Form */}
+          <form className="space-y-5" onSubmit={handleLogin}>
+            
+            {/* Mobile Number Input */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-gray-700 block">Mobile Number</label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <Phone className="h-5 w-5 text-gray-400" />
+                </div>
+                <input 
+                  type="tel" 
+                  className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#2E7D32]/20 focus:border-[#2E7D32] transition-colors"
+                  placeholder="+91 9876543210"
+                  required
+                />
+              </div>
+            </div>
+
+            {/* Divider */}
+            <div className="flex items-center my-2">
+              <div className="flex-1 border-t border-gray-200"></div>
+              <span className="px-3 text-xs text-gray-400 font-medium">OR</span>
+              <div className="flex-1 border-t border-gray-200"></div>
+            </div>
+
+            {/* Email Input (Optional) */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-gray-700 block">
+                Email Address <span className="text-gray-400 font-normal">(Optional)</span>
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <Mail className="h-5 w-5 text-gray-400" />
+                </div>
+                <input 
+                  type="email" 
+                  className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#2E7D32]/20 focus:border-[#2E7D32] transition-colors"
+                  placeholder="name@example.com"
+                />
+              </div>
+            </div>
+
+            {/* Password Input */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-gray-700 block">Password</label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <Lock className="h-5 w-5 text-gray-400" />
+                </div>
+                <input 
+                  type={showPassword ? "text" : "password"} 
+                  className="w-full pl-10 pr-12 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#2E7D32]/20 focus:border-[#2E7D32] transition-colors"
+                  placeholder="••••••••"
+                  required
+                />
+                <button 
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 focus:outline-none"
+                >
+                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                </button>
+              </div>
+            </div>
+
+            {/* Remember & Forgot */}
+            <div className="flex items-center justify-between pt-1">
+              <label className="flex items-center gap-2 cursor-pointer group">
+                <div className="relative flex items-center">
+                  <input type="checkbox" className="peer sr-only" />
+                  <div className="w-5 h-5 border-2 border-gray-300 rounded peer-checked:bg-[#2E7D32] peer-checked:border-[#2E7D32] transition-colors"></div>
+                  <svg className="absolute w-3.5 h-3.5 text-white left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 peer-checked:opacity-100 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <span className="text-sm text-gray-600 group-hover:text-gray-900 transition-colors">Remember me</span>
+              </label>
+              
+              <Link to="/forgot-password" className="text-sm font-medium text-[#2E7D32] hover:text-[#1B5E20] transition-colors">
+                Forgot Password?
+              </Link>
+            </div>
+
+            {/* Submit Button */}
+            <button 
+              type="submit"
+              className="w-full bg-[#2E7D32] hover:bg-[#1B5E20] text-white font-medium py-3 rounded-xl flex items-center justify-center gap-2 transition-all active:scale-[0.98] shadow-lg shadow-[#2E7D32]/20 mt-4"
+            >
+              Sign In
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </form>
+
+          {/* Footer */}
+          <div className="mt-8 text-center">
+            <p className="text-sm text-gray-500">
+              Don't have an account?{' '}
+              <Link to="/register" className="font-medium text-[#2E7D32] hover:text-[#1B5E20] transition-colors">
+                Register now
+              </Link>
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Login;

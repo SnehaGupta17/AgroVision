@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-shimmer: shimmer 1.5s infinite;
+  
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+}
+
+body{
+    margin:0;
+    background:#F6F8FA;
+    font-family:Inter,sans-serif;
+}
+
+/* Add this to your main .css file */
+
+.goog-te-banner-frame, 
+.goog-te-banner, 
+.skiptranslate {
+    display: none !important;
+}
+
+body {
+    top: 0px !important;
+}
+
+/* Optional: Removes the yellow text highlighting Google adds */
+.goog-text-highlight {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
