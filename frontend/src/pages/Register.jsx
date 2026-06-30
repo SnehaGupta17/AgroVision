@@ -1,10 +1,56 @@
 import React, { useState } from 'react';
 import { Leaf, User, Mail, Phone, Lock, Eye, EyeOff, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import toast from 'react-hot-toast';
+
+import { registerUser } from '../services/authService';
 
 const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    mobile_number: '',
+    password: '',
+    confirmPassword: ''
+  });
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((current) => ({
+      ...current,
+      [name]: value
+    }));
+  };
+
+  const handleRegister = async (e) => {
+    e.preventDefault();
+
+    if (formData.password !== formData.confirmPassword) {
+      toast.error('Passwords do not match');
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      await registerUser({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        mobile_number: formData.mobile_number.trim(),
+        password: formData.password
+      });
+      toast.success('Account created successfully');
+      navigate('/dashboard');
+    } catch (error) {
+      toast.error(error.response?.data?.detail || 'Unable to create account');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-[#F4F7F9] font-sans">
@@ -59,7 +105,7 @@ const Register = () => {
           </div>
 
           {/* Form */}
-          <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+          <form className="space-y-4" onSubmit={handleRegister}>
             
             {/* Full Name Input */}
             <div className="space-y-1.5">
@@ -70,6 +116,9 @@ const Register = () => {
                 </div>
                 <input 
                   type="text" 
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
                   className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#2E7D32]/20 focus:border-[#2E7D32] transition-colors"
                   placeholder="John Doe"
                   required
@@ -86,6 +135,9 @@ const Register = () => {
                 </div>
                 <input 
                   type="email" 
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
                   className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#2E7D32]/20 focus:border-[#2E7D32] transition-colors"
                   placeholder="name@example.com"
                   required
@@ -102,6 +154,9 @@ const Register = () => {
                 </div>
                 <input 
                   type="tel" 
+                  name="mobile_number"
+                  value={formData.mobile_number}
+                  onChange={handleChange}
                   className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#2E7D32]/20 focus:border-[#2E7D32] transition-colors"
                   placeholder="+91 9876543210"
                   required
@@ -118,8 +173,11 @@ const Register = () => {
                 </div>
                 <input 
                   type={showPassword ? "text" : "password"} 
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
                   className="w-full pl-10 pr-12 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#2E7D32]/20 focus:border-[#2E7D32] transition-colors"
-                  placeholder="••••••••"
+                  placeholder="Password"
                   required
                 />
                 <button 
@@ -141,8 +199,11 @@ const Register = () => {
                 </div>
                 <input 
                   type={showConfirmPassword ? "text" : "password"} 
+                  name="confirmPassword"
+                  value={formData.confirmPassword}
+                  onChange={handleChange}
                   className="w-full pl-10 pr-12 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#2E7D32]/20 focus:border-[#2E7D32] transition-colors"
-                  placeholder="••••••••"
+                  placeholder="Confirm password"
                   required
                 />
                 <button 
@@ -158,9 +219,10 @@ const Register = () => {
             {/* Submit Button */}
             <button 
               type="submit"
+              disabled={loading}
               className="w-full bg-[#2E7D32] hover:bg-[#1B5E20] text-white font-medium py-3 rounded-xl flex items-center justify-center gap-2 transition-all active:scale-[0.98] shadow-lg shadow-[#2E7D32]/20 mt-6"
             >
-              Create Account
+              {loading ? 'Creating Account...' : 'Create Account'}
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>

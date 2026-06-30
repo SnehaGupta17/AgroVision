@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import inspect, text
 
 from app.database.database import Base, engine
 
@@ -24,6 +25,28 @@ from app.models.recommendation_history import RecommendationHistory
 from app.models.farmer_profile import FarmerProfile
 
 Base.metadata.create_all(bind=engine)
+
+
+def ensure_user_auth_columns():
+    inspector = inspect(engine)
+    if "users" not in inspector.get_table_names():
+        return
+
+    columns = {column["name"] for column in inspector.get_columns("users")}
+    statements = []
+
+    if "mobile_number" not in columns:
+        statements.append("ALTER TABLE users ADD COLUMN mobile_number VARCHAR")
+    if "password_hash" not in columns:
+        statements.append("ALTER TABLE users ADD COLUMN password_hash VARCHAR")
+
+    if statements:
+        with engine.begin() as connection:
+            for statement in statements:
+                connection.execute(text(statement))
+
+
+ensure_user_auth_columns()
 
 app = FastAPI(
     title="AgroVision API",

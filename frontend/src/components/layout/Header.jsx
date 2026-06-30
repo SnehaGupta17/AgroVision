@@ -1,20 +1,34 @@
 import { useState, useEffect } from 'react';
-import { Menu, Bell, ChevronDown } from 'lucide-react';
+import { Menu, Bell } from 'lucide-react';
 import LanguageDropdown from '../common/LanguageDropdown';
-import GoogleTranslate from '../common/GoogleTranslate';
+import { getAuthUser } from '../../services/authService';
+
+const getTimeGreeting = () => {
+  const hour = new Date().getHours();
+  if (hour < 12) return 'Good Morning';
+  if (hour < 18) return 'Good Afternoon';
+  return 'Good Evening';
+};
+
+const getFormattedDate = () => {
+  const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  return new Date().toLocaleDateString('en-US', dateOptions);
+};
 
 export default function Header({ setIsMobileOpen }) {
-  const [greeting, setGreeting] = useState('Good Morning');
-  const [currentDate, setCurrentDate] = useState('');
+  const authUser = getAuthUser();
+  const userName = authUser?.name || 'Farmer';
+  const [greeting, setGreeting] = useState(getTimeGreeting);
+  const [currentDate, setCurrentDate] = useState(getFormattedDate);
 
   useEffect(() => {
-    const hour = new Date().getHours();
-    if (hour < 12) setGreeting('Good Morning');
-    else if (hour < 18) setGreeting('Good Afternoon');
-    else setGreeting('Good Evening');
+    const updateHeaderTime = () => {
+      setGreeting(getTimeGreeting());
+      setCurrentDate(getFormattedDate());
+    };
 
-    const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-    setCurrentDate(new Date().toLocaleDateString('en-US', dateOptions));
+    const intervalId = window.setInterval(updateHeaderTime, 60 * 1000);
+    return () => window.clearInterval(intervalId);
   }, []);
 
   return (
@@ -30,35 +44,19 @@ export default function Header({ setIsMobileOpen }) {
         
         {/* Greeting & Date */}
         <div className="hidden sm:block">
-          <h2 className="text-lg font-semibold text-gray-800 tracking-tight">{greeting}, User</h2>
+          <h2 className="text-lg font-semibold text-gray-800 tracking-tight">{greeting}, {userName}</h2>
           <p className="text-xs text-gray-500 font-medium mt-0.5">{currentDate}</p>
         </div>
       </div>
 
-      <div className="flex items-center gap-2 md:gap-4">
-        <LanguageDropdown />
-
+      <div className="flex items-center justify-end gap-2 md:gap-3">
         {/* Notifications */}
         <button className="relative p-2 text-gray-500 hover:bg-green-50 hover:text-green-600 rounded-full transition-colors">
           <Bell size={20} />
           <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 border border-white rounded-full"></span>
         </button>
-        
-        <div className="h-8 w-px bg-gray-200 hidden sm:block"></div>
-        
-        {/* Profile Dropdown Trigger */}
-        <button className="flex items-center gap-2 hover:bg-gray-50 p-1 pr-2 rounded-full transition-colors border border-transparent hover:border-gray-200">
-          <img 
-            src="https://ui-avatars.com/api/?name=User&background=16a34a&color=fff&rounded=true" 
-            alt="Profile" 
-            className="w-8 h-8 rounded-full shadow-sm"
-          />
-          <div className="hidden md:flex flex-col items-start">
-            <span className="text-sm font-semibold text-gray-700 leading-tight">Farmer User</span>
-            <span className="text-xs text-green-600 font-medium">Free Plan</span>
-          </div>
-          <ChevronDown size={16} className="text-gray-400 hidden md:block ml-1" />
-        </button>
+
+        <LanguageDropdown />
       </div>
     </header>
   );

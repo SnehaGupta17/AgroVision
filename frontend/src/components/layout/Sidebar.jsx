@@ -5,6 +5,8 @@ import {
   ChevronLeft, ChevronRight
 } from 'lucide-react';
 
+import { clearAuthUser } from '../../services/authService';
+
 const MENU_ITEMS = [
   {
     group: "MAIN",
@@ -88,7 +90,12 @@ export default function Sidebar({ isCollapsed, setIsCollapsed, isMobileOpen, set
                       ${isCollapsed ? 'justify-center' : ''}
                     `}
                     title={isCollapsed ? item.name : undefined}
-                    onClick={() => setIsMobileOpen(false)}
+                    onClick={() => {
+                      if (item.name === "Logout") {
+                        clearAuthUser();
+                      }
+                      setIsMobileOpen(false);
+                    }}
                   >
                     <item.icon size={20} className={`shrink-0 ${isCollapsed ? 'mx-auto' : ''}`} />
                     

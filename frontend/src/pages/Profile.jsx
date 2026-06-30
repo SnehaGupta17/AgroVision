@@ -30,6 +30,7 @@ import {
   refreshFarmerProfile,
   updateFarmerProfile
 } from "../services/profileService";
+import { getAuthUser } from "../services/authService";
 
 const emptyProfile = {
   full_name: "",
@@ -145,9 +146,16 @@ function StatCard({ title, value, helper, icon: Icon, color }) {
 }
 
 export default function Profile() {
+  const authUser = getAuthUser();
+  const authProfileSeed = {
+    ...emptyProfile,
+    full_name: authUser?.name || "",
+    mobile_number: authUser?.mobile_number || "",
+    email: authUser?.email || ""
+  };
   const [profile, setProfile] = useState(null);
   const [stats, setStats] = useState(defaultStats);
-  const [formData, setFormData] = useState(emptyProfile);
+  const [formData, setFormData] = useState(authProfileSeed);
   const [status, setStatus] = useState("loading");
   const [isEditing, setIsEditing] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -179,7 +187,7 @@ export default function Profile() {
     } catch (error) {
       if (error.response?.status === 404) {
         setProfile(null);
-        setFormData(emptyProfile);
+        setFormData(authProfileSeed);
         setStats(defaultStats);
         setStatus("empty");
       } else {

@@ -14,11 +14,19 @@ class User(Base):
 
     name = Column(String, nullable=False)
 
+    mobile_number = Column(
+        String,
+        unique=True,
+        nullable=True
+    )
+
     email = Column(
         String,
         unique=True,
         nullable=False
     )
+
+    password_hash = Column(String, nullable=True)
 
     created_at = Column(
         DateTime,

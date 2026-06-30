@@ -18,6 +18,7 @@ import DashboardStats from '../components/dashboard/DashboardStats';
 import { useLiveLocation } from '../hooks/useLiveLocation';
 import RecentRecommendationCard from '../components/dashboard/RecentRecommendationCard';
 import WeatherCard from '../components/dashboard/WeatherCard';
+import { getAuthUser } from '../services/authService';
 
 
 const SCHEMES_DATABASE_MOCK = [
@@ -52,6 +53,8 @@ const SCHEMES_DATABASE_MOCK = [
 ];
 
 const Dashboard = () => {
+  const authUser = getAuthUser();
+  const displayName = authUser?.name || "Farmer";
   const currentDate = new Date().toLocaleDateString('en-IN', {
     weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
   });
@@ -179,7 +182,7 @@ const Dashboard = () => {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-gradient-to-r from-[#2E7D32] to-[#4CAF50] rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
         <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
         <div className="relative z-10">
-          <h1 className="text-2xl sm:text-3xl font-bold mb-2">Good Evening, Farmer!</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold mb-2">Namaskar! {displayName}</h1>
           <div className="flex flex-wrap items-center gap-4 text-white/80 text-sm sm:text-base">
             <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4" /> {currentDate}</span>
             <span className="hidden sm:inline">|</span>
