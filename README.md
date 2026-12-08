@@ -233,3 +233,7 @@ AgroVision was developed by a team as a final-year project. My primary contribut
 - Add automated test coverage
 - Add real-time notifications
 - Strengthen authentication and authorization
+  
+
+## Copyright
+This software source code is registered with the Copyright Office, Government of India (**Reg. No. SW-2026024872**).
